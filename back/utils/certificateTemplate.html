@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>Certificate</title>
+{{FONT_DECLARATION}}
+<style>
+*  { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  width:  {{canvas_width}}px;
+  height: {{canvas_height}}px;
+  overflow: hidden;
+  background: #f0f4f8;
+  font-family: 'Poppins', 'Montserrat', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cert-root {
+  position: relative;
+  width:  {{canvas_width}}px;
+  height: {{canvas_height}}px;
+  overflow: hidden;
+  background: #f0f4f8;
+}
+
+/* Background image fills entire canvas */
+.cert-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* FC = full-width centered field */
+.fc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  line-height: 1.25;
+}
+
+/* FA = anchored field */
+.fa {
+  position: absolute;
+  z-index: 10;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+img.fa { object-fit: contain; }
+</style>
+</head>
+<body>
+<div class="cert-root">
+
+  <!-- ── Background ───────────────────────────────────────── -->
+  {{#has_bg}}
+  <img class="cert-bg" src="{{background_src}}" alt=""/>
+  {{/has_bg}}
+
+  <!-- ── Logo — top left ──────────────────────────────────── -->
+  {{#has_logo}}
+  <img class="fa" src="{{logo_src}}" alt="logo"
+    style="left:{{logo_x}}px; top:{{logo_y}}px; width:{{logo_width}}px; height:{{logo_height}}px;"/>
+  {{/has_logo}}
+
+  <!-- ── Certificate Title — HIDDEN (shown in background image) ── -->
+  <!-- <div class="fc" style="
+    top: {{type_y}}px;
+    text-align: {{type_text_align}};
+    font-size: {{type_font_size}}px;
+    font-weight: {{type_font_weight}};
+    color: {{type_font_color}};
+  ">{{cert_type_title}}</div> -->
+
+  <!-- ── Subheading ───────────────────────────────────────── -->
+  <div class="fc" style="
+    top: {{presented_y}}px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 400;
+    color: #333333;
+  ">{{subheading_text}}</div>
+
+  <!-- ── Student Name ─────────────────────────────────────── -->
+  <div class="fc" style="
+    top: {{name_y}}px;
+    text-align: {{name_text_align}};
+    font-size: {{name_font_size}}px;
+    font-weight: {{name_font_weight}};
+    color: {{name_font_color}};
+    text-transform: {{name_text_transform}};
+    letter-spacing: {{name_letter_spacing}};
+  ">{{student_name}}</div>
+
+  <!-- ── "for successfully completing the" ────────────────── -->
+  <div class="fc" style="
+    top: {{completing_y}}px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 400;
+    color: #555555;
+  ">for successfully completing the</div>
+
+  <!-- ── Course Name — HIDDEN (shown in background image) ────── -->
+  <!-- <div class="fc" style="
+    top: {{course_y}}px;
+    text-align: {{course_text_align}};
+    font-size: {{course_font_size}}px;
+    font-weight: {{course_font_weight}};
+    color: {{course_font_color}};
+  ">{{course_name}}</div> -->
+
+  <!-- ── Description Paragraph ────────────────────────────── -->
+  <div class="fc" style="
+    top: {{desc_y}}px;
+    margin-top: 160px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 400;
+    color: #5a5a5a;
+    line-height: 1.65;
+    padding: 0 180px;
+    white-space: normal;
+  ">
+    program at <strong style="color:#2f6edb; font-weight:700;">CloudSpaceDesign</strong> &amp; demonstrating practical experience<br/>
+    by developing real-time AI-powered full-stack applications.
+  </div>
+
+  <!-- ── Signature ────────────────────────────────────────── -->
+  {{#has_signature}}
+  <img class="fa" src="{{signature_src}}" alt="signature"
+    style="left:{{signature_x}}px; top:{{signature_y}}px; width:{{signature_width}}px; height:{{signature_height}}px;"/>
+  {{/has_signature}}
+
+  <!-- ── Instructor Name ───────────────────────────────────── -->
+  <div class="fa" style="
+    left: {{instructor_x}}px;
+    top:  {{instructor_y}}px;
+    font-size:   {{instructor_font_size}}px;
+    font-weight: {{instructor_font_weight}};
+    color: {{instructor_font_color}};
+  ">{{instructor_name}}</div>
+
+  <!-- ── Instructor Role ───────────────────────────────────── -->
+  <div class="fa" style="
+    left: {{role_x}}px;
+    top:  {{role_y}}px;
+    font-size:   {{role_font_size}}px;
+    font-weight: 400;
+    color: {{role_font_color}};
+  ">{{instructor_role}}</div>
+
+  <!-- ── Issued on Date ───────────────────────────────────── -->
+  <div class="fa" style="
+    left: {{date_x}}px;
+    top:  {{date_y}}px;
+    margin-top: 50px;
+    font-size:   {{date_font_size}}px;
+    font-weight: 500;
+    color: {{date_font_color}};
+  ">Issued on : {{completion_date}}</div>
+
+  <!-- ── Certificate ID ───────────────────────────────────── -->
+  <div class="fa" style="
+    left: {{cert_id_x}}px;
+    top:  {{cert_id_y}}px;
+    margin-top: 50px;
+    font-size:   {{cert_id_font_size}}px;
+    font-weight: 500;
+    color: {{cert_id_font_color}};
+  ">Certificate ID : {{certificate_id}}</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+back/node_modules/
+front/node_modules/
+
+# Build output
+front/build/
+front/dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime / OS
+.DS_Store
+Thumbs.db
+
+# Uploaded files (generated at runtime)
+back/uploads/certificates/*.pdf
+back/uploads/certificates/*.png
+back/uploads/certificates/*.jpg
+
+# Archives
+*.zip
+
+# Allow .env
+!.env
+!back/.env
+!front/.env
